@@ -1,3 +1,10 @@
-console.log(null>0)
-console.log(null==0)
-console.log(null>=0)
+
+let userone ={
+    email: "xyz",
+    id:12
+}
+
+usertwo=userone
+usertwo.email ="abc"
+
+console.table([userone,usertwo])

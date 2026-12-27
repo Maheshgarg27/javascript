@@ -10,3 +10,5 @@ console.log(null>=0)//true ..">" convert null into zero or nan ..so we cant say 
 
 // === it check data type too "2" ==2 true but "2" === 2 is false
 
+
+
