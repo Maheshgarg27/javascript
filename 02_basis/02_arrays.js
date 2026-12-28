@@ -7,7 +7,7 @@ console.log(all)// here it will merge both arrays in a new array
 // marvel_heros.push(dc)
 // console.log(marvel_heros)// here array came in already existing array
 
-const allnew = [...marvel_heros,...dc] // it spreads each array and then it will combine in allnew
+const allnew = [...marvel_heros,...dc] // (spread operator) it spreads each array and then it will combine in allnew
 console.log(allnew)
 
 const another_array=[1,2,3,[4,5,6], 7,[6,7,[4,5]]]
