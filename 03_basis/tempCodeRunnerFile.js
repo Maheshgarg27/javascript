@@ -1,9 +1,2 @@
-function addone(num){
- return num+1
-}
-console.log(addone(4))
-
-const addtwo = function(num){
-    return num+2
-}
-console.log(addtwo(5))
+const nme=(num1,num2)=>({username:"mahesh"}) // to retunr object enclose in () is must 
+console.log(nme(2,3))

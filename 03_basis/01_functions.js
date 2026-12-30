@@ -1,13 +1,13 @@
 function myname() {
     console.log("mahesh")
 }
-/*  another way
+//   another way
 
- const myname =function(){
+ const mynamee =function(){
      console.log("mahesh")
   }
 
-  */
+  
 // myname  it is refrence , myname() it is execution
 myname()
 
