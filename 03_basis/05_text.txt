@@ -1,0 +1,105 @@
+javascript ececution context // how js will run the file
+ js run in two phase 
+
+1.{} if we give the code then  first thing that will form is Global execution context(GEC), and it put these thing in variable "this"
+all execution environment (browser, node etc) have different execution context 
+in browser its importatn so there "this" gives window object value 
+
+js is single threated 
+
+2. and another one is functiona execution context
+3. Eval execution context // property of global object //  it is in mongos
+
+//// now how code run
+1. we give the code {}
+2. here comes the first phase , memory creation phase  ,, and second is execution phase
+ 
+
+so firstly GEC is created but it created in two phase(mentioned above)
+
+       JavaScript File Runs
+               |
+               ▼
+    Global Execution Context (allocate in "this")
+               |
+       ┌───────┴────────┐
+       ▼                ▼
+  Memory Creation    Execution
+      Phase            Phase
+                         |
+                         ▼
+                  Function Called
+                         |
+                         ▼
+              Function Execution Context
+                         |
+                  ┌──────┴──────┐
+                  ▼             ▼
+             Memory          Execution
+             Creation          Phase
+
+let val1=10
+let val2=5
+function addnum(num1,num2){
+    let total =num1+num2
+    return total
+}
+result1 = addnum(val1,val2)
+result2=addnum(10,5)
+
+
+. memory creation phase (phase 2)= all variable placed in memory with undefined value in them 
+   val1= undefined
+   val2=undefined
+   addnum =defination of function ie( num 1 num2.. return total)
+   result1 =undefined
+   result2 =undefined
+ (this is first cycle , it will always occur)
+
+. Execution phase(phase 3) = assign values
+   val1=10
+   val2=5
+     // nothing will occur to add num as already assigned
+ result1 = ..there should be add num .. so now addnum make its another execution context 
+
+        //// another execution contect //// (new sand box)
+            in this there will be two things 
+            1. new variable environment
+            2.execution thread 
+        now again those 2 phase will occur..that is memory phase and execution phse (for this function particularly)
+        everytime when the funciton is call 
+
+        * memory phase => val1=undefined,
+                            val2 =undefined
+                            total =undefined
+        *Execution phase => num1 =10,
+                            num2=5
+                            total=15
+
+        and then we return total to global exectuion context (and this execution context will delete),and move to last line of code 
+
+    result1=15 
+    result2...then again we are calling the function and will repeat the story and create a new execution context (thread)
+        //// another execution contect //// (new sand box)
+            in this there will be two things 
+            1. new variable environment
+            2.execution thread 
+        now again those 2 phase will occur..that is memory phase and execution phse (for this function particularly)
+        everytime when the funciton is call 
+
+        * memory phase => val1=undefined,
+                            val2 =undefined
+                            total =undefined
+        *Execution phase => num1 =10,
+                            num2=5
+                            total=15
+    
+        and it will again return and will closed after it works
+
+    result2= 15    
+
+////Call stack////// you can visualise this in inspect > sources > Snippets
+
+ at base GEC then any function come in stack and will pop after its work done
+ if nested then .. GEC then func one , func two ..then pop one by one
+
