@@ -14,3 +14,4 @@ const num =mynums.map((item)=>item*10) .map((item=>item+1)) // for second map it
 console.log(num)
 const num2 =mynums.map((item)=>item*10) .map((item=>item+1)).filter((item)=>item>50) // for second map item will not be 2,3 .. it will be 20, 30 ..
 console.log(num2)
+
